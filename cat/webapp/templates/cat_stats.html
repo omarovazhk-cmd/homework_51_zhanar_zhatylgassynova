@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация</title>
+</head>
+<body>
+  {% load static %}
+<h2>Кот - {{ cat.name }}</h2>
+
+
+  <img src="{% static cat.avatar %}" alt="cat avatar" width="200">
+<br>
+  <p>Возраст - {{ cat.age }} год</p>
+  <p>Сытость - {{ cat.fullness }}</p>
+  <p>Счастье - {{ cat.happiness }}</p>
+  
+
+    <form action="{% url 'cat_stats' %}" method="post">
+        {% csrf_token %}
+        <label>Выберите действие:</label>
+        <select name="action">
+            <option value="feed">Покормить</option>
+            <option value="play">Поиграть</option>
+            <option value="sleep">Уложить спать</option>
+        </select>
+        <button type="submit">Подтвердить</button>
+    </form>
+</body>
+</html>
